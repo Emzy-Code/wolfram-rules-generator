@@ -1,3 +1,5 @@
+import matplotlib.pyplot as plt
+
 class Grid:
     def __init__(self,first_step): #future reference: add rule string variable
         self.state = first_step
@@ -47,4 +49,16 @@ class Grid:
 
         # add draw function as part of object
                     
-                
+g = Grid([0,0,0,1,0,0,0,1])
+print(g.getState())
+
+full_list = []
+for i in range(10):
+    full_list.append(g.getState())
+    g.nextState()
+
+    
+
+print(full_list)
+plt.imshow(full_list)
+plt.show()
