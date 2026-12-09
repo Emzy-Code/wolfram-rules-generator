@@ -1,9 +1,10 @@
 import matplotlib.pyplot as plt
-print(f"{27:08b}")
+
+
 class Grid:
-    def __init__(self,first_step,num): #future reference: add rule string variable
+    def __init__(self,first_step,num): 
         self.state = first_step
-        self.num = f"{num:08b}"
+        self.num = f"{num:08b}"  # this represents wolfram's number
   
     def getState(self):
         return self.state
@@ -29,9 +30,9 @@ class Grid:
             
 
          
-            if previous == 1 and current == 1 and next == 1: next_state.append(int(num[0])) #1
+            if previous == 1 and current == 1 and next == 1: next_state.append(int(num[0]))   #1
             elif previous == 1 and current == 1 and next == 0: next_state.append(int(num[1])) #2  
-            elif previous == 1 and current == 0 and next == 1: next_state.append(int(num[2]))  #3
+            elif previous == 1 and current == 0 and next == 1: next_state.append(int(num[2])) #3
             elif previous == 1 and current == 0 and next == 0: next_state.append(int(num[3])) #4
             elif previous == 0 and current == 1 and next == 1: next_state.append(int(num[4])) #5     
             elif previous == 0 and current == 1 and next == 0: next_state.append(int(num[5])) #6
@@ -48,13 +49,13 @@ class Grid:
 g = Grid([0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0],27)
 
 
-full_list = []
+full_list = [] #list of lists
+
+
 for i in range(50):
-    full_list.append(g.getState())
-    g.nextState()
+    full_list.append(g.getState()) 
+    g.nextState() 
 
     
-
-print(full_list)
 plt.imshow(full_list)
 plt.show()
